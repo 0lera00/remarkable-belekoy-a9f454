@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лента времени: Таможенное декларирование</title>
+<style>
+:root{
+  --bg:#0d1626; --panel:#152238; --card:#182a45; --line:#24365a;
+  --text:#e9eef7; --muted:#9db0ca; --gold:#e2b25c; --gold-d:#b9863a;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--text); font-family:'Segoe UI',Arial,sans-serif; line-height:1.55;}
+.wrap{max-width:1080px; margin:0 auto; padding:0 22px 70px;}
+
+/* шапка */
+.hero{position:relative; border-radius:0 0 26px 26px; overflow:hidden; margin-bottom:34px;}
+.hero img{width:100%; height:340px; object-fit:cover; filter:saturate(0.9) brightness(0.85);}
+.hero .ov{position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,22,38,.25), rgba(13,22,38,.92));}
+.hero .ht{position:absolute; left:0; right:0; bottom:26px; padding:0 34px;}
+.kicker{color:var(--gold); font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:600;}
+h1{font-size:34px; margin:8px 0 6px; color:#fff;}
+.hero p.sub{color:#c7d3e6; max-width:760px; font-size:15px;}
+.badge-hero{display:inline-block; margin-top:12px; background:rgba(226,178,92,.15); border:1px solid var(--gold-d);
+  color:var(--gold); padding:5px 14px; border-radius:999px; font-size:13px;}
+
+/* легенда */
+.legend{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px;}
+.legend span{display:inline-flex; align-items:center; gap:7px; background:var(--panel); border:1px solid var(--line);
+  border-radius:999px; padding:6px 13px; font-size:13px; color:var(--muted);}
+.dot{width:10px; height:10px; border-radius:50%; display:inline-block;}
+
+/* лента */
+.timeline{position:relative; padding:6px 0;}
+.timeline::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px;
+  background:linear-gradient(180deg, rgba(226,178,92,0), var(--gold-d) 6%, var(--gold-d) 94%, rgba(226,178,92,0));}
+.row{position:relative; width:50%; padding:14px 34px 14px 0;}
+.row.right{left:50%; padding:14px 0 14px 34px;}
+.row::after{content:""; position:absolute; top:34px; width:15px; height:15px; border-radius:50%;
+  background:var(--bg); border:3px solid var(--gold); right:-8.5px; z-index:2;}
+.row.right::after{right:auto; left:-8.5px;}
+.row.mirror::after{border-color:#c94f6d;}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px 16px;
+  position:relative; box-shadow:0 10px 28px rgba(0,0,0,.35); border-top:3px solid var(--cat,#5aa7e8);}
+.chead{display:flex; align-items:flex-start; gap:12px;}
+.iconbox{flex:0 0 auto; width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.05); border:1px solid var(--line);}
+.ic{width:26px; height:26px;}
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:9px;}
+.chip{font-size:11.5px; padding:3px 11px; border-radius:999px; font-weight:600; letter-spacing:.03em;}
+.chip.cat{color:#0d1626;}
+.chip.date{background:rgba(255,255,255,.07); color:var(--muted); font-weight:500;}
+.chip.date b{color:var(--gold); font-weight:700;}
+.card h3{font-size:18.5px; color:var(--gold); margin:2px 0 8px; line-height:1.3;}
+.card p{font-size:14.5px; color:#c9d4e6;}
+.card img{width:100%; border-radius:11px; margin-top:13px; display:block; border:1px solid var(--line);}
+.ph{font-size:11.5px; color:var(--muted); margin-top:5px;}
+
+/* статус-бейджи */
+.status{display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:4px 13px; border-radius:999px;
+  font-size:12.5px; font-weight:600;}
+.live{background:rgba(126,231,135,.13); color:#7ee787; border:1px solid rgba(126,231,135,.45);}
+.pulse{width:9px; height:9px; border-radius:50%; background:#7ee787; animation:pu 1.6s infinite;}
+@keyframes pu{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.45; transform:scale(.75);}}
+.done{background:rgba(255,255,255,.06); color:var(--muted); border:1px solid var(--line);}
+.sim{background:rgba(201,79,109,.15); color:#f38fb0; border:1px solid rgba(201,79,109,.5);}
+.ovl{background:rgba(90,167,232,.13); color:#8cc4f5; border:1px solid rgba(90,167,232,.45);}
+
+/* вставки-заметки */
+.note{margin:10px 0 30px; background:var(--panel); border:1px dashed var(--gold-d); border-radius:14px; padding:14px 20px;
+  color:var(--muted); font-size:13.5px;}
+.note b{color:var(--gold);}
+
+footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;}
+footer a{color:#8cc4f5; text-decoration:none;}
+@media(max-width:760px){
+  .timeline::before{left:14px;}
+  .row, .row.right{width:100%; left:0; padding:12px 0 12px 38px;}
+  .row::after, .row.right::after{left:7px; right:auto;}
+  h1{font-size:26px;}
+  .hero img{height:240px;}
+}
+</style></head>
+<body>
+<div class="hero">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zdaniya_fts_2020.jpg?width=1400" alt="Здание ФТС России">
+  <div class="ov"></div>
+  <div class="ht">
+    <div class="kicker">Проект по таможенному делу · ВятГУ</div>
+    <h1>Лента времени: Таможенное декларирование</h1>
+    <p class="sub">Виды, порядок и современные тенденции: от Конвенции Киото (1973) до интеллектуального декларирования на базе искусственного интеллекта.</p>
+    <span class="badge-hero">15 событий · 1973–2026 · 4 события продолжаются по настоящее время</span>
+  </div>
+</div>
+<div class="wrap">
+  <div class="legend"><span><span class="dot" style="background:#5aa7e8"></span>Международная основа</span><span><span class="dot" style="background:#e2b25c"></span>Нормативная база</span><span><span class="dot" style="background:#4fd1a5"></span>Электронное декларирование</span><span><span class="dot" style="background:#a78bfa"></span>ЦЭД и инфраструктура</span><span><span class="dot" style="background:#ff8f6b"></span>Автоматизация</span><span><span class="dot" style="background:#7ee787"></span>Перспективы (ИИ)</span></div>
+  <div class="note"><b>Как читать ленту:</b> события с зелёным пульсирующим маркером продолжаются по настоящее время; розовый значок «⇄ началось одновременно» объединяет события с одной датой старта (01.01.2018 — ТК ЕАЭС и особые форматы ст.&nbsp;114–116); голубой значок «⇄ пересекается по времени» обозначает события, одно из которых не закончилось, когда началось другое (например, ТК ТС действовал, когда уже работали ЦЭД, а реформа ЦЭД — когда вступил в силу ТК ЕАЭС).</div>
+  <div class="timeline"><div class="row "><div class="card" style="--cat:#5aa7e8"><div class="chips"><span class="chip cat" style="background:#5aa7e8">Международная основа</span><span class="chip date">начало: <b>18.05.1973</b> · окончание: <b>25.06.1999</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#5aa7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div><h3>Конвенция Киото (ВТамО)</h3></div><p>Всемирная таможенная организация приняла конвенцию об упрощении и гармонизации таможенных процедур. Она задала мировые стандарты декларирования и стала отправной точкой последующих реформ.</p><span class="status done">✔ завершено</span></div></div><div class="row right"><div class="card" style="--cat:#5aa7e8"><div class="chips"><span class="chip cat" style="background:#5aa7e8">Международная основа</span><span class="chip date">начало: <b>25.06.1999</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#5aa7e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div><h3>Пересмотренная редакция Конвенции Киото (РКК)</h3></div><p>РКК закрепила принципы «единого окна», оценки рисков и максимального применения информационных технологий. Для России конвенция действует с 2 февраля 2011 года.</p><span class="status done">✔ завершено</span></div></div><div class="row "><div class="card" style="--cat:#4fd1a5"><div class="chips"><span class="chip cat" style="background:#4fd1a5">Электронное декларирование</span><span class="chip date">начало: <b>01.01.2002</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4fd1a5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg></div><h3>Первая электронная декларация в России</h3></div><p>Началось электронное декларирование: декларация на товары передаётся по каналам связи, без визита в таможню. Сегодня доля электронных ДТ превысила 99%.</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Server_Room_(22397102849).jpg?width=700" alt=""><div class="ph">Серверный зал ЦОД (Wikimedia Commons, CC BY 2.0)</div><span class="status ovl">⇄ пересекается по времени с другими событиями</span></div></div><div class="row right"><div class="card" style="--cat:#e2b25c"><div class="chips"><span class="chip cat" style="background:#e2b25c">Нормативная база</span><span class="chip date">начало: <b>06.07.2010</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b25c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div><h3>Решение КТС № 257: единая форма ДТ</h3></div><p>Утверждена единая форма декларации на товары — основной лист ДТ1 и добавочные ДТ2. Форма применяется во всех странах союза и продолжает обновляться.</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Form_B_for_international_trade.jpg?width=500" alt=""><div class="ph">Образец таможенного документа (Wikimedia Commons)</div><span class="status ovl">⇄ пересекается по времени с другими событиями</span></div></div><div class="row "><div class="card" style="--cat:#e2b25c"><div class="chips"><span class="chip cat" style="background:#e2b25c">Нормативная база</span><span class="chip date">начало: <b>06.07.2010</b> · окончание: <b>31.12.2017</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b25c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div><h3>Таможенный кодекс Таможенного союза</h3></div><p>Первый наднациональный таможенный кодекс ввёл общие правила декларирования для России, Беларуси и Казахстана. Он действовал до вступления в силу ТК ЕАЭС.</p><span class="status ovl">⇄ пересекается по времени с другими событиями</span></div></div><div class="row right"><div class="card" style="--cat:#4fd1a5"><div class="chips"><span class="chip cat" style="background:#4fd1a5">Электронное декларирование</span><span class="chip date">начало: <b>01.04.2012</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4fd1a5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg></div><h3>Обязательное предварительное информирование</h3></div><p>Сведения о товарах направляются таможне ещё до фактического прибытия груза. Проверка начинается заранее, а время оформления на границе сокращается.</p><span class="status done">✔ завершено</span></div></div><div class="row "><div class="card" style="--cat:#a78bfa"><div class="chips"><span class="chip cat" style="background:#a78bfa">ЦЭД и инфраструктура</span><span class="chip date">начало: <b>07.10.2015</b> · окончание: <b>23.12.2019</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="8" cy="7" r="0.9"/><circle cx="8" cy="17" r="0.9"/><path d="M14 7h3M14 17h3"/></svg></div><h3>Реформа: центры электронного декларирования</h3></div><p>Открыт первый ЦЭД в Новосибирске; к декабрю 2019 года оформлением занимались 17 центров. Проверка ДТ ведётся удалённо, а досмотр — на месте нахождения товара.</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/CTB_Containerterminal.jpg?width=700" alt=""><div class="ph">Контейнерный терминал (Wikimedia Commons, CC BY-SA 3.0)</div><span class="status ovl">⇄ пересекается по времени с другими событиями</span></div></div><div class="row right"><div class="card" style="--cat:#e2b25c"><div class="chips"><span class="chip cat" style="background:#e2b25c">Нормативная база</span><span class="chip date">начало: <b>11.04.2017</b> · окончание: <b>31.12.2017</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b25c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div><h3>Подписание Договора о ТК ЕАЭС</h3></div><p>11 апреля 2017 года подписан Договор о Таможенном кодексе Евразийского экономического союза. До конца года страны завершали ратификацию и подготовку национальных актов.</p><span class="status done">✔ завершено</span></div></div><div class="row "><div class="card" style="--cat:#e2b25c"><div class="chips"><span class="chip cat" style="background:#e2b25c">Нормативная база</span><span class="chip date">начало: <b>01.01.2018</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b25c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div><h3>ТК ЕАЭС: новые правила декларирования</h3></div><p>Кодекс закрепил четыре вида деклараций (ст. 105), электронную форму как основную (ст. 104) и единые сроки регистрации и выпуска. Действует и сегодня.</p><span class="status sim">⇄ началось одновременно с соседним событием (01.01.2018)</span><span class="status live"><span class="pulse"></span>по настоящее время</span></div></div><div class="row right"><div class="card" style="--cat:#4fd1a5"><div class="chips"><span class="chip cat" style="background:#4fd1a5">Электронное декларирование</span><span class="chip date">начало: <b>01.01.2018</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4fd1a5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg></div><h3>Особые форматы: ст. 114–116 ТК ЕАЭС</h3></div><p>Одновременно с Кодексом заработали предварительное, неполное и периодическое декларирование. Форматы снижают административную нагрузку на участников ВЭД.</p><span class="status sim">⇄ началось одновременно с соседним событием (01.01.2018)</span><span class="status live"><span class="pulse"></span>по настоящее время</span></div></div><div class="row "><div class="card" style="--cat:#e2b25c"><div class="chips"><span class="chip cat" style="background:#e2b25c">Нормативная база</span><span class="chip date">начало: <b>03.08.2018</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e2b25c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg></div><h3>Федеральный закон № 289-ФЗ</h3></div><p>Новая национальная база таможенного регулирования России, синхронизированная с ТК ЕАЭС. Закон закрепил электронное декларирование и автоматические технологии.</p><span class="status done">✔ завершено</span></div></div><div class="row right"><div class="card" style="--cat:#ff8f6b"><div class="chips"><span class="chip cat" style="background:#ff8f6b">Автоматизация</span><span class="chip date">начало: <b>01.10.2018</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ff8f6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="2.5"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M12 8V5M9 5h6"/></svg></div><h3>Автоматическая регистрация и автоматический выпуск</h3></div><p>Система регистрирует ДТ и принимает решение о выпуске без участия инспектора, если риски не выявлены. Оформление занимает минуты; спорные декларации уходят инспектору.</p><span class="status ovl">⇄ пересекается по времени с другими событиями</span></div></div><div class="row "><div class="card" style="--cat:#4fd1a5"><div class="chips"><span class="chip cat" style="background:#4fd1a5">Электронное декларирование</span><span class="chip date">начало: <b>06.08.2018</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4fd1a5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg></div><h3>Электронное ПИ через личный кабинет</h3></div><p>Постановление Правительства № 922 сделало предварительное информирование обязательным в электронной форме. Данные подаются через личный кабинет ФТС и сервисы ПИ.</p><span class="status done">✔ завершено</span></div></div><div class="row right"><div class="card" style="--cat:#a78bfa"><div class="chips"><span class="chip cat" style="background:#a78bfa">ЦЭД и инфраструктура</span><span class="chip date">начало: <b>01.01.2020</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="8" cy="7" r="0.9"/><circle cx="8" cy="17" r="0.9"/><path d="M14 7h3M14 17h3"/></svg></div><h3>Диспетчеризация деклараций в ЦЭД</h3></div><p>Декларации автоматически распределяются между центрами по единому реестру. Технология выравнивает нагрузку на таможни и ускоряет оформление.</p><span class="status done">✔ завершено</span></div></div><div class="row "><div class="card" style="--cat:#7ee787"><div class="chips"><span class="chip cat" style="background:#7ee787">Перспективы (ИИ)</span><span class="chip date">начало: <b>01.01.2023</b></span></div><div class="chead"><div class="iconbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#7ee787" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div><h3>Интеллектуализация декларирования (ИИ)</h3></div><p>Внедряются алгоритмы искусственного интеллекта: проверка достоверности сведений, сопоставление с рыночными данными, выявление аномалий. Роль специалиста смещается к анализу рисков.</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Server_Room_(22397102849).jpg?width=700" alt=""><div class="ph">Серверный зал ЦОД (Wikimedia Commons, CC BY 2.0)</div><span class="status live"><span class="pulse"></span>по настоящее время</span></div></div></div>
+  <footer>Источники: ТК ЕАЭС (ст. 104–116); Решение КТС от 20.05.2010 № 257; Федеральный закон от 03.08.2018 № 289-ФЗ;
+  <a href="https://customs.gov.ru">customs.gov.ru</a> · <a href="https://eec.eaeunion.org">eec.eaeunion.org</a> ·
+  <a href="https://www.wcoomd.org">wcoomd.org</a>. Фотографии — Wikimedia Commons (свободные лицензии).
+  Реферат: Игушева В. П., «Таможенное декларирование: виды, порядок и современные тенденции», ВятГУ, Киров, 2026.</footer>
+</div>
+</body></html>
